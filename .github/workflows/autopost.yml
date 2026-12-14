@@ -1,0 +1,87 @@
+name: autopost
+
+on:
+  schedule:
+    # Every hour at :15 UTC, which is :00 Nepal time. GitHub may start it a few minutes late.
+    - cron: "15 * * * *"
+  push:
+    branches: [main]
+    paths: ["queue/**", "settings.yaml"]
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "run = post what is due · dry-run = report only · check = test the secrets · validate = check the queue"
+        type: choice
+        default: run
+        options: [run, dry-run, check, validate]
+      package:
+        description: "Only this package (folder name). Leave empty for all."
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # commit status.yaml files
+  issues: write     # notifications and TikTok tasks
+
+concurrency:
+  group: autopost   # never two runs at once
+  cancel-in-progress: false
+
+jobs:
+  autopost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      AUTOPOST_COMMIT: "1"
+      COMMAND: ${{ inputs.command || 'run' }}
+      PACKAGE: ${{ inputs.package }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      X_API_KEY: ${{ secrets.X_API_KEY }}
+      X_API_SECRET: ${{ secrets.X_API_SECRET }}
+      X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+      X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # full history so status commits can be rebased if needed
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Anything to do?
+        id: due
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          set +e
+          python -m autopost due
+          code=$?
+          set -e
+          if [ "$code" = "0" ]; then echo "work=yes" >> "$GITHUB_OUTPUT";
+          elif [ "$code" = "3" ]; then echo "work=no" >> "$GITHUB_OUTPUT";
+          else exit "$code"; fi
+
+      - name: Post
+        if: github.event_name == 'workflow_dispatch' || steps.due.outputs.work == 'yes'
+        run: |
+          git config user.name "khulasta-autopost"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          only=()
+          if [ -n "$PACKAGE" ]; then only=(--only "$PACKAGE"); fi
+          case "$COMMAND" in
+            run)      python -m autopost run "${only[@]}" ;;
+            dry-run)  python -m autopost run --dry-run "${only[@]}" ;;
+            check)    python -m autopost check ;;
+            validate) python -m autopost validate "${only[@]}" ;;
+            *)        echo "Unknown command: $COMMAND"; exit 1 ;;
+          esac

@@ -1,0 +1,30 @@
+# Khulasta autopost settings. Push a change here and it applies on the next run.
+
+paused: false              # true = post nothing at all until you set it back to false
+timezone: Asia/Kathmandu   # times in post.yaml without an offset are read in this zone
+max_attempts: 3            # tries for temporary errors (rate limits, outages)
+meta_api_version: v27.0    # Facebook and Instagram Graph API version
+
+platforms:
+  youtube:
+    enabled: true
+    category_id: "27"      # Education
+    privacy: public
+    language: ne
+    made_for_kids: false
+    notify_subscribers: true
+  facebook:
+    enabled: true
+    format: auto           # auto: vertical 3–90 s → Reel, otherwise a Page video
+  instagram:
+    enabled: true
+    share_to_feed: true
+  x:
+    enabled: false         # X charges per post (about $0.015; $0.20 with a link). Turn on after adding credits.
+  tiktok:
+    enabled: true
+    mode: manual           # TikTok won't approve personal posting tools: you get a ready-to-post task
+
+notify:
+  issues: true             # problems and TikTok tasks become GitHub issues (GitHub's app notifies your phone)
+  log_issue: "Autopost log"

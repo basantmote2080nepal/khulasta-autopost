@@ -1,0 +1,41 @@
+# One post package. Delete the platform sections you don't want.
+# Times are Nepal time unless you add an offset. Use "now" to post on the next run.
+
+title: "Internal name, shown in notifications"
+publish_at: "2026-12-20 18:00"
+hold: false            # true = keep it queued but don't post
+
+video: "video.mp4"     # in this folder, or uploaded to the GitHub release "media-<folder name>"
+cover: "cover.jpg"     # optional: YouTube thumbnail (long videos), Instagram cover, TikTok task
+ai_generated: true     # labels AI use on YouTube and Facebook; reminds you on TikTok
+
+# subtitles:           # optional, YouTube only
+#   - file: "subs.ne.srt"
+#     language: ne
+#     name: "नेपाली"
+
+caption: |
+  Default caption, used by any platform below that has no caption of its own.
+
+youtube:
+  title: "Title, up to 100 characters"
+  description: |
+    Description. Sources and credits go here.
+  tags: ["खुलस्त", "Khulasta"]
+  # playlist_id: "PL..."
+  # publish_at: "2026-12-20 18:30"   # any platform can have its own time
+
+facebook:
+  caption: |
+    Facebook caption.
+
+instagram:
+  caption: |
+    Instagram caption. Up to 30 hashtags.
+
+tiktok:
+  caption: |
+    TikTok caption (arrives on your phone as a ready-to-post task).
+
+x:
+  text: "Up to 280 (Nepali letters count 1, links 23, emoji 2)."

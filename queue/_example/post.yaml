@@ -1,0 +1,54 @@
+# EXAMPLE ONLY: folders starting with "_" are never posted.
+# This is the real civics Short 1 (already posted on 2026-12-14), as a model for new packages.
+
+title: "Civics Short 1: separation of powers"
+publish_at: "2026-12-14 18:00"
+hold: true
+
+video: "civics-short1.mp4"          # attached to the GitHub release media-<folder name>
+cover: "civics-short1-cover.jpg"    # in this folder
+ai_generated: true
+
+caption: |
+  एउटै मान्छे खेलाडी, नियम बनाउने र रेफ्री भए?
+
+  राज्यको शक्ति तीन अंगमा बाँडिन्छ: व्यवस्थापिकाले कानुन बनाउँछ, कार्यपालिकाले लागू गर्छ, न्यायपालिकाले कानुनको व्याख्या गर्दै विवाद छिन्छ। तीनै अंग छुट्टाछुट्टै छन्, तर एकअर्कालाई नियन्त्रणमा पनि राख्छन्।
+
+  स्रोत: नेपालको संविधान, धारा ७६, १०१, १३३, २८४, २९२। आवाज: AI।
+  पूरा भिडियो YouTube मा: https://www.youtube.com/@khulastanp 
+
+  #खुलस्त #संविधान #नेपाल
+
+youtube:
+  title: "एउटै मान्छे खेलाडी, नियम बनाउने र रेफ्री भए?"
+  description: |
+    राज्यको शक्ति तीन अंगमा बाँडिन्छ: व्यवस्थापिकाले कानुन बनाउँछ, कार्यपालिकाले लागू गर्छ, न्यायपालिकाले कानुनको व्याख्या गर्दै विवाद छिन्छ। तीनै अंग छुट्टाछुट्टै छन्, तर एकअर्कालाई नियन्त्रणमा पनि राख्छन्।
+
+    स्रोत: नेपालको संविधान, धारा ७६, १०१, १३३, २८४, २९२। आवाज: AI (Piper, OpenSLR 43, CC BY-SA 4.0)।
+    पूरा भिडियो: https://youtu.be/RGI3dtFyp24
+
+    —
+    खुलस्त | Khulasta: जटिल विषय, सरल नेपालीमा।
+    Facebook: https://www.facebook.com/khulastanp
+    Instagram: https://www.instagram.com/khulastanp
+    TikTok: https://www.tiktok.com/@khulastanp 
+    X: https://x.com/khulastanp
+    सम्पर्क: khulastanepal@gmail.com
+
+    #खुलस्त #संविधान #नेपाल
+  tags: ["खुलस्त", "Khulasta", "संविधान", "नेपाल", "शक्ति पृथकीकरण"]
+
+facebook: {}                        # uses the caption above; vertical 3–90 s → Reel
+
+instagram: {}
+
+tiktok: {}                          # arrives as a ready-to-post task
+
+x:
+  text: |
+    एउटै मान्छे खेलाडी, नियम बनाउने र रेफ्री भए?
+
+    व्यवस्थापिकाले कानुन बनाउँछ, कार्यपालिकाले लागू गर्छ, न्यायपालिकाले व्याख्या गर्छ। तीनै अंगले एकअर्कालाई नियन्त्रणमा पनि राख्छन्।
+    स्रोत: नेपालको संविधान। आवाज: AI।
+
+    #खुलस्त #संविधान #नेपाल

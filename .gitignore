@@ -1,0 +1,17 @@
+# Videos go to GitHub releases (media-<package>), not into git.
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Secrets never belong in the repo.
+.env
+*.env
+client_secret*.json
+token*.json
+
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+*.part

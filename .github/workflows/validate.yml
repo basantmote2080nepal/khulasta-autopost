@@ -1,0 +1,28 @@
+name: validate
+
+on:
+  pull_request:
+    paths: ["queue/**", "settings.yaml", "autopost/**"]
+  push:
+    branches: [main]
+    paths: ["queue/**", "settings.yaml", "autopost/**", "tests/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - name: Check the queue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m autopost validate
