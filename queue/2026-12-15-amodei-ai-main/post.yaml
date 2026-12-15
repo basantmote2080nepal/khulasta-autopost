@@ -2,6 +2,7 @@ title: "Amodei: AI makers don't know how it works + 5 dangers (main)"
 publish_at: "2026-12-15 20:40"
 video: "video.mp4"
 cover: "cover.jpg"
+hold: true
 ai_generated: true
 subtitles:
   - file: "subs.ne.srt"
