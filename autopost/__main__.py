@@ -25,6 +25,23 @@ from .validate import validate_all
 TEMPLATE = Path(__file__).with_name("template_post.yaml")
 
 
+def load_dotenv(root: Path) -> None:
+    """Read KEY=value lines from <root>/.env into the environment (local runs, e.g. from n8n).
+
+    Values already set in the environment win. The file is git-ignored."""
+    path = root / ".env"
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
 def _now(value: str | None, settings) -> datetime:
     return parse_when(value, settings.tz) if value else utcnow()
 
@@ -72,6 +89,7 @@ def main(argv=None) -> int:
 
     args = parser.parse_args(argv)
     root = Path(os.environ.get("AUTOPOST_ROOT") or Path.cwd()).resolve()
+    load_dotenv(root)
     settings = load_settings(root)
 
     if args.command == "auth":

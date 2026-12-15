@@ -1,0 +1,40 @@
+{
+  "name": "Khulasta autopost (hourly)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [ { "field": "hours", "hoursInterval": 1, "triggerAtMinute": 0 } ] }
+      },
+      "id": "a1f0c0de-0001-4000-8000-000000000001",
+      "name": "Every hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {},
+      "id": "a1f0c0de-0002-4000-8000-000000000002",
+      "name": "Run now (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 200]
+    },
+    {
+      "parameters": {
+        "command": "cd /d %USERPROFILE%\\khulasta-autopost && git pull -q & python -m autopost run"
+      },
+      "id": "a1f0c0de-0003-4000-8000-000000000003",
+      "name": "Post what is due",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [260, 100],
+      "continueOnFail": true
+    }
+  ],
+  "connections": {
+    "Every hour": { "main": [ [ { "node": "Post what is due", "type": "main", "index": 0 } ] ] },
+    "Run now (test)": { "main": [ [ { "node": "Post what is due", "type": "main", "index": 0 } ] ] }
+  },
+  "settings": { "executionOrder": "v1", "timezone": "Asia/Kathmandu" },
+  "active": false
+}
