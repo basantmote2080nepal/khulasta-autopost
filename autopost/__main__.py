@@ -46,7 +46,16 @@ def _now(value: str | None, settings) -> datetime:
     return parse_when(value, settings.tz) if value else utcnow()
 
 
+def _use_utf8_output() -> None:
+    """Windows consoles default to cp1252, which cannot print the arrows and Nepali text in the log."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def main(argv=None) -> int:
+    _use_utf8_output()
     parser = argparse.ArgumentParser(prog="python -m autopost", description="Khulasta scheduled posting")
     sub = parser.add_subparsers(dest="command", required=True)
 
