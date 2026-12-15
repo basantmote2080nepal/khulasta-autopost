@@ -1,5 +1,5 @@
 title: "Amodei: we don't know how AI works (Short)"
-publish_at: "2026-12-16 12:30"
+publish_at: "2026-12-15 21:30"
 video: "short.mp4"
 cover: "cover.jpg"
 ai_generated: true
@@ -14,6 +14,7 @@ caption: |
 
   #खुलस्त #एआई #AI #Anthropic #नेपाल
 youtube:
+  skip: true
   title: "एआई बनाउनेलाई नै थाहा छैन? पुल कि बिरुवा #Shorts"
   description: |
     एआई बनाउनेलाई नै थाहा छैन एआई कसरी चल्छ? 🌱
