@@ -86,6 +86,7 @@ def main(argv=None) -> int:
     mt.add_argument("--app-id", required=True)
     mt.add_argument("--app-secret", required=True)
     mt.add_argument("--user-token", required=True)
+    mt.add_argument("--save", action="store_true", help="write the values into .env")
 
     args = parser.parse_args(argv)
     root = Path(os.environ.get("AUTOPOST_ROOT") or Path.cwd()).resolve()
@@ -96,7 +97,14 @@ def main(argv=None) -> int:
         if args.service == "youtube":
             auth.youtube(args.client_id, args.client_secret, args.port)
         else:
-            auth.meta(args.app_id, args.app_secret, args.user_token, settings.meta_api_version)
+            pages = auth.meta(args.app_id, args.app_secret, args.user_token, settings.meta_api_version)
+            if args.save:
+                page = next((p for p in pages if "khulasta" in p["name"].lower() or "खुलस्त" in p["name"]), pages[0])
+                values = {"META_PAGE_ID": page["id"], "META_PAGE_TOKEN": page["access_token"]}
+                ig = page.get("instagram_business_account") or {}
+                if ig.get("id"):
+                    values["IG_USER_ID"] = ig["id"]
+                auth.save_env(root, values)
         return 0
 
     http = requests.Session()

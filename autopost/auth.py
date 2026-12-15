@@ -114,3 +114,19 @@ def meta(app_id: str, app_secret: str, user_token: str, version: str = "v27.0") 
     print("\nPage tokens made from a long-lived sign-in don't expire unless you change your "
           "password or remove the app.\n")
     return pages
+
+
+def save_env(root, values: dict) -> None:
+    """Set KEY=value lines in <root>/.env, keeping every other line."""
+    from pathlib import Path
+    path = Path(root) / ".env"
+    lines = path.read_text(encoding="utf-8-sig").splitlines() if path.exists() else []
+    done = set()
+    for i, line in enumerate(lines):
+        key = line.split("=", 1)[0].strip()
+        if key in values:
+            lines[i] = f"{key}={values[key]}"
+            done.add(key)
+    lines += [f"{k}={v}" for k, v in values.items() if k not in done]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Saved {', '.join(values)} to {path}")
