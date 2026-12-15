@@ -82,6 +82,7 @@ def main(argv=None) -> int:
     yt.add_argument("--client-id", required=True)
     yt.add_argument("--client-secret", required=True)
     yt.add_argument("--port", type=int, default=8765)
+    yt.add_argument("--save", action="store_true", help="write the values into .env")
     mt = auth_sub.add_parser("meta")
     mt.add_argument("--app-id", required=True)
     mt.add_argument("--app-secret", required=True)
@@ -95,7 +96,10 @@ def main(argv=None) -> int:
 
     if args.command == "auth":
         if args.service == "youtube":
-            auth.youtube(args.client_id, args.client_secret, args.port)
+            refresh = auth.youtube(args.client_id, args.client_secret, args.port)
+            if args.save:
+                auth.save_env(root, {"YT_CLIENT_ID": args.client_id, "YT_CLIENT_SECRET": args.client_secret,
+                                     "YT_REFRESH_TOKEN": refresh})
         else:
             pages = auth.meta(args.app_id, args.app_secret, args.user_token, settings.meta_api_version)
             if args.save:
